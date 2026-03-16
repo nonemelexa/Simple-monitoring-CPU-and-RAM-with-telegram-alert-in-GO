@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>status pc</title></head>
+<body>
+    <h1>Status pc</h1>
+    <div id="stats">Loading data...</div>
+    <button onclick="sendAlert()">Send report to Telegram</button>
+
+    <script>
+        setInterval(async () => {
+            const res = await fetch('/status');
+            const data = await res.json();
+            document.getElementById('stats').innerText = `CPU: ${data.cpu.toFixed(2)}% | RAM: ${data.ram.toFixed(2)}%`;
+        }, 3000);
+
+        // Кнопка для ручного алерта
+        async function sendAlert() {
+            await fetch('/send-alert', { method: 'POST' });
+            alert("Отчет отправлен в Telegram!");
+        }
+    </script>
+</body>
+</html>

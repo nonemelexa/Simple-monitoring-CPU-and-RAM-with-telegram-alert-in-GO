@@ -1,0 +1,52 @@
+# === Binaries & Executables ===
+
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+monitor-bot
+monitor
+
+# === Secrets & Environment ===
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.mod.bak
+
+# === Go Specific ===
+vendor/
+*.test
+*.out
+coverage.txt
+
+# === Docker ===
+*.log
+.docker/
+
+# === IDEs & Editors ===
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+# JetBrains (GoLand)
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# === Windows System Files ===
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+ehthumbs.db
+LargeVideoExtractionIndex.db
+
+# === Temporary Files ===
+*.swp
+*.bak
+*~

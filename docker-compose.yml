@@ -1,0 +1,18 @@
+services:
+  monitor-bot:
+    build: .
+    container_name: cpu_ram-info
+    restart: unless-stopped
+    
+    # Use host network mode to access host's network interfaces and ports
+    network_mode: "host" 
+    
+    # Allows the container to see processes on the host system (required for accurate metrics)
+    pid: "host"
+    
+    # Provides extra privileges to the container to access system resources
+    privileged: true
+    
+    # Load environment variables (API tokens, IDs) from a local .env file
+    env_file:
+      - .env
